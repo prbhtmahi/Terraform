@@ -1,0 +1,27 @@
+(Note: Terraform variables cannot be used inside a backend block—all values must be hardcoded strings.)
+
+
+terraform state file is  for tracks the real world infrastructure  resources created
+ and managed by terraform configuration.
+
+
+ it tracks the changes:
+   when we ran terraform apply, it tracks the changes and show the actual resource change.
+
+it stores the resources attribute and dependency order so terraform know which
+resource to create or delete first.
+
+
+
+s3 versioning for save previous state file
+
+
+*****************
+
+to store statefile in s3 bucket, we need to add backend section in terraform  with 
+bucket, key, region, encrypt and dynamo db table
+
+
+backend section should be in terraform section
+
+The backend "s3" block goes inside the terraform { ... } block because it configures Terraform's core engine behavior before any cloud infrastructure is created or modified.
